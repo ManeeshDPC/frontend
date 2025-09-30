@@ -65,7 +65,6 @@ const MyReviews = () => {
     });
 
     if (response.ok) {
-      // Remove the deleted review from the list
       setReviews(reviews.filter(review => review.id !== reviewId));
       alert('Review deleted successfully!');
     } else {

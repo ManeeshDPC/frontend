@@ -74,13 +74,12 @@ const page = ({ params }: PageProps) => {
 
         setCompany(companyData);
 
-        // Fetch reviews for this company
         const reviewRes = await fetch(
           `http://localhost:3001/api/review/company/${companyData.id}`
         );
         if (reviewRes.ok) {
           const reviewData = await reviewRes.json();
-          console.log("Review data:", reviewData); // Add this line to debug
+          console.log("Review data:", reviewData);
           setReviews(reviewData);
         }
       } catch (err) {
@@ -130,7 +129,6 @@ const page = ({ params }: PageProps) => {
       setReviewText("");
       setRating(5);
 
-      // Refresh reviews
       const res = await fetch(
         `http://localhost:3001/api/review/company/${company.id}`
       );
@@ -316,15 +314,15 @@ const page = ({ params }: PageProps) => {
       </div>
 
       <div className="w-[58.4vw] rounded-[0.65vw] pb-[1vw] ml-[31.11vw] mt-[1vw] bg-white shadow-[0_4px_19px_0_#dedede40]">
-        <div className="pt-[2.1vw] flex items-center">
+        <div className="pt-[2.1vw] flex items-center justify-between">
           <p className=" h-[2.1vw] ml-[2.63vw] font-semibold text-[1.51vw] leading-[2.12vw]">
             {company.title} Reviews ({reviews.length})
           </p>
           <button
-            className="w-[10.94vw] h-[2.96vw] bg-[#0073B0] rounded-[2.07vw] ml-[12.23vw]"
+            className="w-[10.94vw] h-[2.96vw] mr-[1vw] bg-[#0073B0] rounded-[2.07vw] ml-[12.23vw]"
             onClick={handleAddReviewClick}
           >
-            <p className="w-[7.05vw] h-[1.64vw] font-semibold text-[1.18vw] leading-[1.66vw] text-white mx-auto">
+            <p className="w-[7.05vw] cursor-pointer h-[1.64vw] font-semibold text-[1.18vw] leading-[1.66vw] text-white mx-auto">
               Add Review
             </p>
           </button>
@@ -387,7 +385,6 @@ const page = ({ params }: PageProps) => {
             User Reviews
           </h3>
           {reviews.map((review) => {
-            // Build the correct profile picture URL - notice the /profile_pics/ subdirectory
             const profileImageUrl = review.profile_picture
               ? `http://localhost:3001/uploads/profile_pics/${review.profile_picture}`
               : null;
@@ -404,7 +401,6 @@ const page = ({ params }: PageProps) => {
                       alt={review.full_name}
                       className="w-[3vw] h-[3vw] rounded-full object-cover"
                       onError={(e) => {
-                        // Hide the image and show initials instead
                         e.currentTarget.style.display = "none";
                         if (e.currentTarget.nextElementSibling) {
                           (
@@ -415,7 +411,6 @@ const page = ({ params }: PageProps) => {
                     />
                   ) : null}
 
-                  {/* Fallback: Show initials instead of broken image */}
                   <div
                     className="w-[3vw] h-[3vw] rounded-full bg-gray-300 flex items-center justify-center text-[1vw] font-semibold text-gray-600"
                     style={{ display: profileImageUrl ? "none" : "flex" }}

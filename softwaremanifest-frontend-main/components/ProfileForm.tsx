@@ -64,7 +64,6 @@ export default function ProfileForm({ userId }: ProfileFormProps) {
           company_name: companyName,
           location,
           job_title: jobTitle,
-          // optionally update profile_picture URL if backend returns it
         });
       } else {
         const data = await res.json();

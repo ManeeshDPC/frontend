@@ -7,10 +7,9 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [image, setImage] = useState("");
-  const [user, Setuser] = useState(true); // true = login mode, false = register mode
+  const [user, Setuser] = useState(true); 
   const router = useRouter();
 
-  // Login handler
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -34,7 +33,6 @@ export default function LoginPage() {
     }
   };
 
-  // Register handler
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -49,7 +47,7 @@ export default function LoginPage() {
 
       if (res.ok) {
         alert("Registration successful. Please check your email to confirm your account.");
-        Setuser(true); // Switch to login mode after registration
+        Setuser(true); 
       } else {
         setError(data.error || "Registration failed");
       }
@@ -58,7 +56,6 @@ export default function LoginPage() {
     }
   };
 
-  // Unified submit handler to call login or register based on user state
   const handleSubmit = (e: React.FormEvent) => {
     if (user) {
       handleLogin(e);
@@ -67,7 +64,6 @@ export default function LoginPage() {
     }
   };
 
-  // Toggle login/register mode
   const NewUser = () => {
     Setuser(!user);
     setError("");
@@ -111,7 +107,6 @@ export default function LoginPage() {
           />
         </div>
 
-        {/* Show password input only in login mode */}
         {user && (
           <div className="inputGroup mb-8 relative">
             <label
@@ -126,12 +121,11 @@ export default function LoginPage() {
               className="block w-3/4 h-[2.5vw] px-[1.5vw] bg-[#f3fafd] border-2 border-[#217093] rounded text-[1.5vw] font-semibold text-[#353538] focus:outline-none focus:shadow-lg focus:border-[#4eb8dd] transition-all duration-200"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              required={user} // required only if login
+              required={user} 
             />
           </div>
         )}
 
-        {/* Submit button varies by mode */}
         {user ? (
           <div className="flex justify-center items-center mb-4">
             <button
@@ -165,10 +159,8 @@ export default function LoginPage() {
           </button>
         )}
 
-        {/* Show error message */}
         {error && <p className="text-red-600 text-center mt-4">{error}</p>}
 
-        {/* Toggle register/login text */}
         {user ? (
           <button
             onClick={NewUser}

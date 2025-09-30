@@ -5,10 +5,11 @@ import React, { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 
 type Props = { main?: boolean };
+
 type User = {
   id: number;
   email: string;
-  name: string;
+  full_name: string; 
   profile_picture: string | null;
 };
 
@@ -27,10 +28,27 @@ function Header(props: Props) {
     }`;
   };
 
+  const getInitials = (name: string | undefined | null): string => {
+    if (!name || typeof name !== 'string') return "?";
+    
+    const trimmedName = name.trim();
+    if (trimmedName === '') return "?";
+    
+    const words = trimmedName.split(" ").filter(word => word.length > 0);
+    if (words.length === 0) return "?";
+    
+    return words
+      .map((word) => word[0])
+      .join("")
+      .toUpperCase()
+      .slice(0, 2);
+  };
+
   useEffect(() => {
     fetch("http://localhost:3001/api/me", { credentials: "include" })
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
+        console.log("User data received:", data);
         setUser(data);
         setImgError(false);
       })
@@ -99,8 +117,8 @@ function Header(props: Props) {
                 onError={() => setImgError(true)}
               />
             ) : (
-              <div className="w-[2.8vw] h-[2.8vw] rounded-full bg-blue-600 text-white flex items-center justify-center select-none">
-                <p className="text-[1.5vw] font-bold">{user.name?.[0]?.toUpperCase() || "?"}</p>
+              <div className="w-[2.8vw] h-[2.8vw] rounded-full bg-gray-300 text-gray-600 flex items-center justify-center select-none">
+                <p className="text-[1.2vw] font-bold">{getInitials(user.full_name)}</p>
               </div>
             )}
           </button>

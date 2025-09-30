@@ -3,7 +3,6 @@ import React, { useEffect, useState } from "react";
 import { MdOutlineAccountCircle } from "react-icons/md";
 import Header from "../../../components/Header";
 import { FaRegStar } from "react-icons/fa6";
-import { IoIosLogOut } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import ProfileForm from "../../../components/ProfileForm";
 import useUserStore from "../../../store/userStore";

@@ -1,8 +1,19 @@
-import React from "react";
-
+"use client";
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 type Props = {};
 
 function First({}: Props) {
+  const router = useRouter();
+  const [text, SetText] = useState("Service Categories");
+
+  const handleClick = (category: string) => {
+    SetText(category);
+  };
+  const handleCategoryClick = (categoryName: string) => {
+    const encodedCategory = encodeURIComponent(categoryName);
+    router.push(`/${encodedCategory}`);
+  };
   return (
     <div className="h-[97.5vw] relative">
       <img
@@ -19,7 +30,7 @@ function First({}: Props) {
         <div className=" w-[16.54vw] h-[16.54vw] rotate-270 border-[2.63vw] border-[#D0D2FF33] rounded-t-full" />
       </div>
 
-      <div className="absolute w-[79.76vw] z-10 pt-[2vw] flex top-[-7.1vw] h-[11.73vw] ml-[9.62vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A]">
+      <div className="absolute w-[79.76vw] z-10 pt-[2vw] flex top-[-19.8vw] h-[11.73vw] ml-[9.62vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A]">
         <img
           src="/main/first/triangle.svg"
           className="w-[4.08vw] h-[1.94vw] absolute top-[-0.3vw] ml-[-1.5vw]"
@@ -66,22 +77,40 @@ function First({}: Props) {
         </span>
       </div>
 
-      <div className="flex w-[36.51vw] h-[4.21vw] mt-[5.62vw] rounded-[6.59vw] bg-white shadow-[0_4px_67px_#585CE41A] ml-[31.57vw]">
-        <button className="w-[16.47vw] h-[3.29vw] mt-[0.5vw] rounded-[6.59vw] ml-[0.5vw] bg-[#0073B0]">
-          <p className="w-[11.vw] h-[1.54vw] font-semibold text-[1.18vw] leading-[1.42vw] text-white">
+      <div className="absolute flex w-[36.51vw] h-[4.21vw] top-[-6vw] rounded-[6.59vw] bg-white shadow-[0_4px_67px_#585CE41A] ml-[31.57vw]">
+        <button
+          onClick={() => {
+            handleClick("Service Categories");
+          }}
+          className={`w-[16.47vw] cursor-pointer h-[3.29vw] mt-[0.5vw] rounded-[6.59vw] ml-[0.5vw] ${
+            text === "Service Categories"
+              ? "bg-[#0073B0] text-white"
+              : "bg-white"
+          }`}
+        >
+          <p className="w-[11.vw] h-[1.54vw] font-semibold text-[1.18vw] leading-[1.42vw] ">
             Service Categories
           </p>
         </button>
 
-        <button className="w-[16.47vw] h-[3.29vw] mt-[0.5vw] rounded-[6.59vw]">
+        <button
+          onClick={() => {
+            handleClick("Software Categories");
+          }}
+          className={`w-[16.47vw] cursor-pointer h-[3.29vw] mt-[0.5vw] rounded-[6.59vw] ${
+            text === "Software Categories"
+              ? "bg-[#0073B0] text-white"
+              : "bg-white"
+          }`}
+        >
           <p className="w-[12.19vw] h-[1.54vw] text-[1.18vw] mx-auto leading-[1.42vw] font-medium">
             Software Categories
           </p>
         </button>
       </div>
 
-      <h1 className="w-[26.23vw] h-[3.23vw] ml-[36.71vw] font-bold text-[2.7vw] leading-[3.24vw] mt-[2.1vw] text-[#1F1F1F]">
-        Service Categories
+      <h1 className="w-[29.23vw] h-[3.23vw] ml-[36.71vw] font-bold text-[2.7vw] leading-[3.24vw] mt-[18.1vw] text-[#1F1F1F]">
+        {text}
       </h1>
 
       <p className="w-[49.57vw] h-[2.1vw] ml-[25.04vw] font-light text-[1.05vw] text-center text-[#16171C] leading-[2.13vw]">
@@ -90,7 +119,10 @@ function First({}: Props) {
       </p>
 
       <div className="grid grid-cols-4 mt-[3.95vw] ml-[9.9vw]">
-        <div className="flex items-center w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] ">
+        <div
+          onClick={() => handleCategoryClick("Mobile App Development")}
+          className="cursor-pointer hover:scale-120 transition-all flex items-center w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] "
+        >
           <img
             src="main/first/speaker.svg"
             className="w-[2.3vw] h-[1.89vw] ml-[1.5vw]"
@@ -100,7 +132,10 @@ function First({}: Props) {
           </p>
         </div>
 
-        <div className="flex items-center w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] ml-[-1.8vw]">
+        <div
+          onClick={() => handleCategoryClick("Software Development")}
+          className="cursor-pointer hover:scale-120 transition-all flex items-center w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] ml-[-1.8vw]"
+        >
           <img
             src="main/first/bank.svg"
             className="w-[2.1vw] h-[2.1vw] ml-[1.5vw]"
@@ -110,7 +145,10 @@ function First({}: Props) {
           </p>
         </div>
 
-        <div className="flex items-center w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] ml-[-3.7vw]">
+        <div
+          onClick={() => handleCategoryClick("Web Development")}
+          className="cursor-pointer hover:scale-120 transition-all flex items-center w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] ml-[-3.7vw]"
+        >
           <img
             src="main/first/person.svg"
             className="w-[1.84vw] h-[1.84vw] ml-[1.5vw]"
@@ -120,7 +158,10 @@ function First({}: Props) {
           </p>
         </div>
 
-        <div className="flex items-center w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] ml-[-5.5vw]">
+        <div
+          onClick={() => handleCategoryClick("E-commerce Development")}
+          className="cursor-pointer hover:scale-120 transition-all flex items-center w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] ml-[-5.5vw]"
+        >
           <img
             src="main/first/shop.svg"
             className="w-[2.37vw] h-[2.1vw] ml-[1.5vw]"
@@ -130,7 +171,10 @@ function First({}: Props) {
           </p>
         </div>
 
-        <div className="flex items-center mt-[1.51vw] w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] ">
+        <div
+          onClick={() => handleCategoryClick("Blockchain Technology")}
+          className="cursor-pointer hover:scale-120 transition-all flex items-center mt-[1.51vw] w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] "
+        >
           <img
             src="main/first/speaker.svg"
             className="w-[2.3vw] h-[1.89vw] ml-[1.5vw]"
@@ -140,7 +184,10 @@ function First({}: Props) {
           </p>
         </div>
 
-        <div className="flex items-center mt-[1.51vw] w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] ml-[-1.8vw]">
+        <div
+          onClick={() => handleCategoryClick("Digital Marketing")}
+          className="cursor-pointer hover:scale-120 transition-all flex items-center mt-[1.51vw] w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] ml-[-1.8vw]"
+        >
           <img
             src="main/first/bank.svg"
             className="w-[2.1vw] h-[2.1vw] ml-[1.5vw]"
@@ -150,7 +197,10 @@ function First({}: Props) {
           </p>
         </div>
 
-        <div className="flex items-center mt-[1.51vw] w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] ml-[-3.7vw]">
+        <div
+          onClick={() => handleCategoryClick("Web Designing (UI/UX)")}
+          className="cursor-pointer hover:scale-120 transition-all flex items-center mt-[1.51vw] w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] ml-[-3.7vw]"
+        >
           <img
             src="main/first/person.svg"
             className="w-[1.84vw] h-[1.84vw] ml-[1.5vw]"
@@ -160,7 +210,10 @@ function First({}: Props) {
           </p>
         </div>
 
-        <div className="flex items-center mt-[1.51vw] w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] ml-[-5.5vw]">
+        <div
+          onClick={() => handleCategoryClick("Big Data & BI")}
+          className="cursor-pointer hover:scale-120 transition-all flex items-center mt-[1.51vw] w-[18.85vw] h-[5.73vw] bg-white shadow-[0px_4px_67px_0px_#585CE41A] ml-[-5.5vw]"
+        >
           <img
             src="main/first/shop.svg"
             className="w-[2.37vw] h-[2.1vw] ml-[1.5vw]"
